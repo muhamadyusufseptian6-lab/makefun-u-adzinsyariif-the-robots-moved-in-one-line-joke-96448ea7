@@ -12,7 +12,11 @@ def main():
         return 1
     text = ENTRY
     if not (1 <= len(text) <= 240) or "\n" in text or not text.strip():
-        print("entry fails the 1-240 char one-line gate", file=sys.stderr)
+        print(
+            f"entry fails the 1-240 char one-line gate "
+            f"(got {len(text)} chars, newline={chr(10) in text})",
+            file=sys.stderr,
+        )
         return 1
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
